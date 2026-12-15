@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0d1420; color: #e8eef6;
+    font-family: system-ui, "Segoe UI", sans-serif; }
+  #app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 6px; }
+  header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 2px; color: #ffd166; }
+  .sub { margin: 0; font-size: 15px; color: #a9bdd6; }
+  main { display: grid; grid-template-columns: auto 1fr; gap: 14px; margin-top: 8px; }
+  .mapwrap { position: relative; }
+  #map { margin: 0; font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+    font-size: 18.5px; line-height: 1.1; letter-spacing: 1px; cursor: pointer;
+    background: #101b2c; border: 2px solid #33507a; border-radius: 8px; padding: 8px 10px; }
+  #map span { display: inline-block; width: 0.72em; text-align: center; }
+  .tint-a { background: rgba(255,255,255,0.025); }
+  .tint-b { background: rgba(80,140,255,0.05); }
+  .border { box-shadow: inset 1px 1px 0 rgba(140,180,255,0.18); }
+  .rock { color: #5b6b82; } .peak { color: #dfe9f5; } .pine { color: #3fae6a; }
+  .path { color: #8fa3bd; } .grass { color: #7fae5a; } .scree { color: #d9a05b; }
+  .ice { color: #7fd4ff; } .melt { color: #3fa9f5; } .wind { color: #c792ff; }
+  .rubble { color: #ff8a5c; font-weight: 700; } .dark { color: #26344a; }
+  .quest { color: #ffd166; font-weight: 900; } .clue { color: #ffe66d; font-weight: 900; }
+  .home { color: #ffffff; font-weight: 900; background: #1d6b3c !important; border-radius: 3px; }
+  .gear { color: #4de3ff; font-weight: 900; } .item { color: #b8f26d; font-weight: 700; }
+  .monster { color: #ff5c5c; font-weight: 900; }
+  .charging { background: #7a1622 !important; color: #fff; }
+  .player { color: #ffffff; font-weight: 900; background: #b8860b !important; border-radius: 3px; }
+  #panel { font-size: 13.8px; line-height: 1.3; min-width: 340px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 16px;
+    background: #16263f; border: 1px solid #33507a; border-radius: 8px; padding: 8px 10px; }
+  .stats b { color: #ffd166; }
+  .minimap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 8px 0; }
+  .minimap .cell { text-align: center; padding: 5px 0; border-radius: 6px;
+    background: #16263f; color: #a9bdd6; font-weight: 700; }
+  .minimap .here { background: #b8860b; color: #fff; }
+  .minimap .goal { background: #4a2d6b; color: #e6ccff; }
+  .quest { background: #2b2110; border-left: 5px solid #ffd166; padding: 8px 10px; border-radius: 6px; }
+  .clue { background: #14261c; border-left: 5px solid #3fae6a; padding: 8px 10px;
+    border-radius: 6px; margin: 8px 0; }
+  .return { color: #ff8a5c; }
+  .encounter { background: #33141c; border: 2px solid #ff5c5c; border-radius: 8px;
+    padding: 8px 10px; margin: 8px 0; }
+  .encounter.calm { background: #16263f; border-color: #33507a; }
+  .intent { color: #ffd166; font-weight: 700; }
+  .choices { color: #f3c6c6; }
+  .gearbox ul, .changes ul { margin: 4px 0; padding-left: 18px; }
+  .gearbox .held { color: #4de3ff; font-weight: 700; }
+  .gearbox .missing { color: #7d8ea6; }
+  .gearbox span { color: #a9bdd6; font-weight: 400; }
+  .changes { background: #2b1a10; border-left: 5px solid #ff8a5c; padding: 8px 10px; border-radius: 6px; }
+  .log { background: #0a101c; border: 1px solid #26344a; border-radius: 8px;
+    padding: 7px 10px; margin: 7px 0; font-size: 13px; color: #c9d6e8; }
+  .controls, .legend { font-size: 13.5px; color: #a9bdd6; margin-top: 6px; }
+  .banner { position: absolute; left: 24px; right: 24px; top: 38%;
+    display: flex; flex-direction: column; gap: 8px; text-align: center;
+    padding: 22px; border-radius: 12px; font-size: 19px; }
+  .banner b { font-size: 30px; letter-spacing: 1px; }
+  .banner.won { background: rgba(20,60,35,0.94); border: 3px solid #3fae6a; }
+  .banner.dead { background: rgba(60,16,22,0.94); border: 3px solid #ff5c5c; }
+  footer { font-size: 13.5px; color: #7d8ea6; padding: 8px 2px 10px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
